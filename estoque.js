@@ -24,34 +24,65 @@ function estoqueAposVenda(estoque, pedido) {
 }
 
 // Testes com comparação estrita, adaptados do modelo da atividade.
-function testar(nome, funcao, estoque, pedido, esperado) {
+function testar(nome, funcao, estoque, pedido, esperado, registrarNoConsole = true) {
     const obtido = funcao(estoque, pedido);
-    console.log(`${nome}(${JSON.stringify(estoque)}, ${JSON.stringify(pedido)})`);
-    console.log("Esperado:", esperado);
-    console.log("Obtido:", obtido);
-    if (obtido === esperado) {
-        console.log("PASSOU");
-    } else {
-        console.log("FALHOU");
+    const passou = obtido === esperado;
+
+    if (registrarNoConsole) {
+        console.log(`${nome}(${JSON.stringify(estoque)}, ${JSON.stringify(pedido)})`);
+        console.log("Esperado:", esperado);
+        console.log("Obtido:", obtido);
+        if (passou) {
+            console.log("PASSOU");
+        } else {
+            console.log("FALHOU");
+        }
+        console.log("---");
     }
-    console.log("---");
+
+    return { nome, estoque, pedido, esperado, obtido, passou };
 }
 
-// Teste da nova regra, escrito antes de alterar a função.
-testar("estoqueAposVenda", estoqueAposVenda, 5, 4, "Estoque mínimo atingido");
-testar("estoqueAposVenda", estoqueAposVenda, 5, 3, 2);
-testar("estoqueAposVenda", estoqueAposVenda, 3, 4, "Estoque insuficiente");
+const casosDeTeste = Object.freeze([
+    // Teste da nova regra, escrito antes de alterar a função.
+    ["estoqueAposVenda", estoqueAposVenda, 5, 4, "Estoque mínimo atingido"],
+    ["estoqueAposVenda", estoqueAposVenda, 5, 3, 2],
+    ["estoqueAposVenda", estoqueAposVenda, 3, 4, "Estoque insuficiente"],
 
-// Repetição dos casos da primeira versão e testes de limites.
-testar("podeAtenderPedido", podeAtenderPedido, 10, 4, true);
-testar("podeAtenderPedido", podeAtenderPedido, 3, 4, false);
-testar("podeAtenderPedido", podeAtenderPedido, "10", 4, "Quantidade inválida");
-testar("podeAtenderPedido", podeAtenderPedido, 5, 4, true);
-testar("estoqueAposVenda", estoqueAposVenda, 10, 4, 6);
-testar("estoqueAposVenda", estoqueAposVenda, 5, 0, "Quantidade inválida");
-testar("podeAtenderPedido", podeAtenderPedido, 0, 1, false);
-testar("estoqueAposVenda", estoqueAposVenda, 5, 2.5, "Quantidade inválida");
-testar("podeAtenderPedido", podeAtenderPedido, -1, 1, "Quantidade inválida");
+    // Repetição dos casos da primeira versão e testes de limites.
+    ["podeAtenderPedido", podeAtenderPedido, 10, 4, true],
+    ["podeAtenderPedido", podeAtenderPedido, 3, 4, false],
+    ["podeAtenderPedido", podeAtenderPedido, "10", 4, "Quantidade inválida"],
+    ["podeAtenderPedido", podeAtenderPedido, 5, 4, true],
+    ["estoqueAposVenda", estoqueAposVenda, 10, 4, 6],
+    ["estoqueAposVenda", estoqueAposVenda, 5, 0, "Quantidade inválida"],
+    ["podeAtenderPedido", podeAtenderPedido, 0, 1, false],
+    ["estoqueAposVenda", estoqueAposVenda, 5, 2.5, "Quantidade inválida"],
+    ["podeAtenderPedido", podeAtenderPedido, -1, 1, "Quantidade inválida"],
 
-// Caso adicional sugerido pela IA: venda de todo o estoque (saldo zero).
-testar("estoqueAposVenda", estoqueAposVenda, 2, 2, "Estoque mínimo atingido");
+    // Caso adicional sugerido pela IA: venda de todo o estoque (saldo zero).
+    ["estoqueAposVenda", estoqueAposVenda, 2, 2, "Estoque mínimo atingido"]
+]);
+
+function executarTestes(registrarNoConsole = true) {
+    return casosDeTeste.map(([nome, funcao, estoque, pedido, esperado]) =>
+        testar(nome, funcao, estoque, pedido, esperado, registrarNoConsole)
+    );
+}
+
+const controleEstoque = Object.freeze({
+    dadosValidos,
+    podeAtenderPedido,
+    estoqueAposVenda,
+    casosDeTeste,
+    executarTestes
+});
+
+if (typeof window !== "undefined") {
+    window.ControleEstoque = controleEstoque;
+}
+
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = controleEstoque;
+    executarTestes();
+}

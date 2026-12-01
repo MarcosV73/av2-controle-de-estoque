@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interface da atividade AV2 para validação de pedidos e controle de estoque.">
+    <meta name="theme-color" content="#1665d8">
+    <title>AV2 | Controle de Estoque</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="index.html" aria-label="Página inicial do Controle de Estoque">
+                <span class="brand-mark" aria-hidden="true">CE</span>
+                <span>
+                    <strong>Controle de Estoque</strong>
+                    <small>Atividade AV2</small>
+                </span>
+            </a>
+
+            <a class="repository-link" href="https://github.com/MarcosV73/av2-controle-de-estoque" target="_blank" rel="noopener noreferrer">
+                Ver repositório
+            </a>
+        </div>
+    </header>
+
+    <main id="conteudo" class="container">
+        <section class="hero" aria-labelledby="titulo-principal">
+            <div>
+                <p class="eyebrow">JavaScript puro • Regras validadas</p>
+                <h1 id="titulo-principal">Valide pedidos com clareza.</h1>
+                <p class="hero-description">
+                    Informe o estoque disponível e a quantidade solicitada para verificar o atendimento e calcular o saldo após a venda.
+                </p>
+            </div>
+            <div class="hero-badge" aria-label="Projeto com 13 casos de teste">
+                <strong>13</strong>
+                <span>casos de teste</span>
+            </div>
+        </section>
+
+        <section class="workspace-grid" aria-label="Verificação de pedido">
+            <article class="card form-card">
+                <div class="card-heading">
+                    <span class="section-kicker">Simulação</span>
+                    <h2>Dados do pedido</h2>
+                    <p>Use números inteiros: estoque igual ou maior que zero e pedido maior que zero.</p>
+                </div>
+
+                <form id="pedido-form" novalidate>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="estoque">Quantidade em estoque</label>
+                            <input id="estoque" name="estoque" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 10" aria-describedby="estoque-ajuda">
+                            <small id="estoque-ajuda">Aceita zero ou um número inteiro positivo.</small>
+                        </div>
+
+                        <div class="field">
+                            <label for="pedido">Quantidade do pedido</label>
+                            <input id="pedido" name="pedido" type="number" min="1" step="1" inputmode="numeric" placeholder="Ex.: 4" aria-describedby="pedido-ajuda">
+                            <small id="pedido-ajuda">Informe um número inteiro maior que zero.</small>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="button button-primary" type="submit">Verificar pedido</button>
+                        <button class="button button-secondary" id="limpar" type="button">Limpar campos</button>
+                    </div>
+                </form>
+            </article>
+
+            <article class="card result-card" id="resultado-card" data-status="idle" aria-live="polite" aria-atomic="true">
+                <div class="result-summary">
+                    <span class="status-icon" aria-hidden="true"></span>
+                    <div>
+                        <span class="section-kicker">Resultado</span>
+                        <h2 id="resultado-titulo">Aguardando verificação</h2>
+                        <p id="resultado-descricao">Preencha os dois campos para analisar o pedido.</p>
+                    </div>
+                </div>
+
+                <dl class="function-results">
+                    <div>
+                        <dt><code>podeAtenderPedido</code></dt>
+                        <dd id="resultado-atendimento">—</dd>
+                    </div>
+                    <div>
+                        <dt><code>estoqueAposVenda</code></dt>
+                        <dd id="resultado-saldo">—</dd>
+                    </div>
+                </dl>
+            </article>
+        </section>
+
+        <section class="card tests-card" aria-labelledby="testes-titulo">
+            <div class="tests-header">
+                <div class="card-heading">
+                    <span class="section-kicker">Validação automatizada</span>
+                    <h2 id="testes-titulo">Testes das regras de negócio</h2>
+                    <p>Execute no navegador os mesmos 13 casos preservados em <code>estoque.js</code>.</p>
+                </div>
+                <button class="button button-primary" id="executar-testes" type="button">Executar os 13 testes</button>
+            </div>
+
+            <div class="test-summary" id="resumo-testes" aria-live="polite">
+                <div class="metric metric-neutral">
+                    <span>Total</span>
+                    <strong id="total-testes">13</strong>
+                </div>
+                <div class="metric metric-success">
+                    <span>Aprovados</span>
+                    <strong id="testes-aprovados">0</strong>
+                </div>
+                <div class="metric metric-error">
+                    <span>Reprovados</span>
+                    <strong id="testes-reprovados">0</strong>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <caption class="visually-hidden">Resultados dos testes das funções de controle de estoque</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Entrada</th>
+                            <th scope="col">Resultado esperado</th>
+                            <th scope="col">Resultado obtido</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-testes">
+                        <tr class="empty-row">
+                            <td colspan="4">Os resultados aparecerão aqui após a execução dos testes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div>
+                <span class="section-kicker">Aluno</span>
+                <p>Marcos Vinícius Damasceno Gonçalves</p>
+            </div>
+            <p>AV2 • Controle de Estoque • HTML5, CSS3 e JavaScript</p>
+        </div>
+    </footer>
+
+    <script src="estoque.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
